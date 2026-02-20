@@ -1,0 +1,24 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model LineMessage {
+  id               String    @id @default(cuid())
+  lineUserId       String    @map("line_user_id")
+  messageId        String    @unique @map("message_id")
+  text             String?   @db.Text
+  userDisplayName  String?   @map("user_display_name")
+  isReplied        Boolean   @default(false) @map("is_replied")
+  receivedAt       DateTime  @map("received_at")
+  repliedAt        DateTime? @map("replied_at")
+
+  @@map("line_messages")
+}
