@@ -47,6 +47,21 @@ Apply migrations (requires running PostgreSQL):
 $ npx prisma migrate deploy
 ```
 
+## Run with Docker
+
+ต้องมีไฟล์ `.env` (คัดจาก `.env.example`) ใส่ค่า LINE / OpenClaw ตามต้องการ  
+`DATABASE_URL` ใน Docker จะถูก override ให้ชี้ไปที่ container PostgreSQL อัตโนมัติ
+
+```bash
+$ docker compose up -d --build
+```
+
+- แอปรันที่ `http://localhost:3000`
+- PostgreSQL รันใน container พอร์ต 5432 (volume `postgres_data` เก็บข้อมูล)
+- ตอน start แอปจะรัน `prisma migrate deploy` ให้เอง
+
+ถ้า OpenClaw Gateway รันบน host ใช้ `OPENCLAW_GATEWAY_WS_URL=ws://host.docker.internal:18789` (Docker Desktop on Windows/Mac).
+
 ## Compile and run the project
 
 ```bash
